@@ -110,6 +110,8 @@ pushd "$install_dir"
 	$artisan instance:actor
     $artisan passport:client --personal <<< "\\n"
 	$artisan optimize
+    ynh_hide_warnings ynh_exec_as_app npm install
+    ynh_hide_warnings ynh_exec_as_app npm run build
 popd
 
 # patch the database to fix a bug which prevent to upload images

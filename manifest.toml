@@ -5,7 +5,7 @@ name = "Pixelfed"
 description.en = "Decentralized photo sharing social media platform"
 description.fr = "Plateforme de partage de photos décentralisée"
 
-version = "0.15.2~ynh3"
+version = "2026.12.08~ynh1"
 
 maintainers = ["yalh76", "Lapineige"]
 
@@ -44,12 +44,14 @@ ram.runtime = "100M"
     ask.fr = "Choisissez la langue de l'application"
     type = "select"
     choices = ["de", "en", "es", "fr", "it", "nl", "pt"]
-    default = "fr"
+    default = "en"
 
 [resources]
         [resources.sources.main]
-        url = "https://github.com/pixelfed/pixelfed/archive/bc8d2edafe9c82df9f9bc806b6d62d07f56cad07.zip"
-        sha256 = "6709c70514521d8404150237ee24d31cc29ee69f5510abc894bd0cce51eb9b9a"
+        url = "https://github.com/pixelfed/pixelfed/archive/cfebb21dd405f6c0b2596befbd7b8fb80388efb7.tar.gz"
+        sha256 = "3d5f1314b51f67440f547ebbd68c72178e67a12f6809fac4bd39a713103ad2e2"
+        autoupdate.strategy = "latest_github_commit"
+        autoupdate.branch = "newui"
 
     [resources.system_user]
     allow_email = true
@@ -68,3 +70,6 @@ ram.runtime = "100M"
 
     [resources.composer]
     version = "2.10.3"
+
+    [resources.nodejs]
+    version = "24"
